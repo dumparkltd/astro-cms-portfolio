@@ -1,8 +1,8 @@
-import { defineThemeConfig } from '@utils/defineThemeConfig'
+import { defineSiteConfig } from '@utils/defineSiteConfig'
 import previewImage from '@assets/img/social-preview-image.png'
 import logoImage from '@assets/img/logo.svg'
 
-export default defineThemeConfig({
+export default defineSiteConfig({
   name: 'Astro CMS Portfolio Test',
   id: 'astro-cms-portfolio-test',
   seo: {
@@ -11,26 +11,13 @@ export default defineThemeConfig({
     image: previewImage,
   },
   logo: logoImage,
-  colors: {
-    primary: '#d648ff',
-    secondary: '#00d1b7',
-    neutral: '#b9bec4',
-    outline: '#ff4500',
+  content: {
+    pages: true,
+    posts: true,
+    projects: true,
   },
   navigation: {
-    darkmode: true,
-    items: [
-      {
-        type: 'link',
-        label: 'Home',
-        href: '/',
-      },
-      {
-        type: 'link',
-        label: 'Projects',
-        href: '/projects',
-      },
-    ],
+    items: [],
   },
   socials: [],
 })

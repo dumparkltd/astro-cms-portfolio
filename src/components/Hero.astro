@@ -1,6 +1,5 @@
 ---
 import { Link, Notification } from 'accessible-astro-components'
-import { Icon } from 'astro-icon/components'
 import { Image } from 'astro:assets'
 
 /**
@@ -31,7 +30,7 @@ const { src = '/astronaut-hero-img.webp' }: Props = Astro.props
           Showcase your work with accessible project pages, content collections, and a simple contact flow.
         </p>
         <div class="flex flex-col gap-3 min-[500px]:flex-row">
-          <Link href="/portfolio" isButton type="primary" animateOnHover animationType="boop">View projects</Link>
+          <Link href="/projects" isButton type="primary" animateOnHover animationType="boop">View projects</Link>
         </div>
       </div>
       <Image class="hidden lg:block" src={src} alt="" decoding="async" width={800} height={600} loading="eager" />

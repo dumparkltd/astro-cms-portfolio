@@ -29,7 +29,14 @@ export type SocialItem = {
   external?: boolean
 }
 
-export type ThemeConfig = {
+export type ContentTypes = {
+  pages: boolean
+  posts: boolean
+  projects: boolean
+}
+
+
+export type SiteConfig = {
   name: string
   id: string
   logo?: ImageMetadata | null
@@ -40,20 +47,15 @@ export type ThemeConfig = {
     author?: string
     image?: ImageMetadata | string | null
   }
-  colors: {
-    primary: string
-    secondary: string
-    neutral: string
-    outline: string
-  }
   navigation: {
     darkmode?: boolean
     items: NavigationItem[]
   }
+  content?: ContentTypes
   socials?: SocialItem[]
 }
 
-const defaultConfig: Omit<ThemeConfig, 'name' | 'id'> = {
+const defaultConfig: Omit<SiteConfig, 'name' | 'id'> = {
   seo: {
     title: 'My Astro Site',
     subtitle: '',
@@ -61,34 +63,32 @@ const defaultConfig: Omit<ThemeConfig, 'name' | 'id'> = {
     author: '',
     image: null,
   },
-  colors: {
-    primary: '#d648ff',
-    secondary: '#00d1b7',
-    neutral: '#b9bec4',
-    outline: '#ff4500',
+  content: {
+    pages: true,
+    posts: true,
+    projects: true,
   },
   navigation: {
-    darkmode: true,
     items: [],
   },
   socials: [],
 }
 
-export function defineThemeConfig(config: ThemeConfig): ThemeConfig {
+export function defineSiteConfig(config: SiteConfig): SiteConfig {
   return {
     ...config,
     seo: {
       ...defaultConfig.seo,
       ...config.seo,
     },
-    colors: {
-      ...defaultConfig.colors,
-      ...config.colors,
-    },
     socials: config.socials ?? defaultConfig.socials,
     navigation: {
       ...defaultConfig.navigation,
       ...config.navigation,
     },
+    content: {
+      ...defaultConfig.content,
+      ...config.content,
+    } as ContentTypes,
   }
 }

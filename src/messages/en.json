@@ -1,0 +1,8 @@
+{
+  "languageToggle.label": "Language",
+  "skipLink.text": "Skip to main content",
+  "nav.desktop.ariaLabel": "Main navigation desktop",
+  "nav.mobile.ariaLabel": "Main navigation mobile",
+  "projects.tags.heading": "Tags",
+  "projects.count": "Project {start}–{end} of {total}"
+}

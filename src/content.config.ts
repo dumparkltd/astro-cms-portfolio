@@ -16,5 +16,17 @@ const projects = defineCollection({
   }),
 })
 
-// 4. Export a single `collections` object to register you collection(s)
-export const collections = { projects }
+const overviews = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/overviews' }),
+  schema: z.object({
+    title: z.string(),
+    navLabel: z.string(),
+    description: z.string().optional(),
+  }),
+})
+
+// 4. Export a single `collections` object to register your collection(s)
+export const collections = {
+  projects,
+  overviews, // used for projects and posts/news overview pages
+}

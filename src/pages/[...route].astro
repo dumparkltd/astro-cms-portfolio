@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content'
+import ProjectsOverviewPage from '@components/pages/ProjectsOverviewPage.astro'
+import { defaultLocale, localeKeys, type Locale } from '@locales'
+import { getLocalizedCollection, getLocalizedEntry } from '@utils/content'
+
+export async function getStaticPaths() {
+  function routeFor(locale: Locale, path: string) {
+    const prefix = locale === defaultLocale ? '' : `${locale}/`
+    return `${prefix}${path}`.replace(/^\/|\/$/g, '')
+  }
+
+  const paths = await Promise.all(
+    localeKeys.map(async (locale) => {
+      const overview = await getLocalizedEntry('overviews', locale, 'projects')
+      const projects = await getLocalizedCollection('projects', locale)
+
+      if (!overview) {
+        throw new Error(`Missing src/content/overviews/${locale}/projects.md`)
+      }
+
+      return {
+        params: {
+          route: routeFor(locale, 'projects'),
+        },
+        props: {
+          kind: 'projectsOverview',
+          locale,
+          overview,
+          projects,
+        },
+      }
+    }),
+  )
+
+  return paths
+}
+
+const { kind, locale, overview, projects } = Astro.props
+
+if (kind !== 'projectsOverview') {
+  throw new Error(`Unsupported route kind: ${kind}`)
+}
+
+const { Content: OverviewContent } = await render(overview)
+---
+
+<ProjectsOverviewPage
+  locale={locale}
+  overview={overview}
+  projects={projects}
+>
+  <OverviewContent slot="overview" />
+</ProjectsOverviewPage>

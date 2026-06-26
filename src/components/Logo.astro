@@ -1,7 +1,7 @@
 ---
 import { Link } from 'accessible-astro-components'
 import { Image } from 'astro:assets'
-import themeConfig from '@theme-config'
+import siteConfig from '@site-config'
 
 /**
  * Logo Component
@@ -21,9 +21,9 @@ const { loading = 'eager' }: Props = Astro.props
 
 <Link href="/" class="flex items-center gap-2">
   {
-    themeConfig.logo && (
+    siteConfig.logo && (
       <Image
-        src={themeConfig.logo}
+        src={siteConfig.logo}
         alt=""
         aria-hidden="true"
         width="47"
@@ -32,5 +32,5 @@ const { loading = 'eager' }: Props = Astro.props
       />
     )
   }
-  <span class="text-sm font-bold sm:text-lg">{themeConfig.name}</span>
+  <span class="text-sm font-bold sm:text-lg">{siteConfig.name}</span>
 </Link>

@@ -1,6 +1,8 @@
 ---
 import ResponsiveToggle from './ResponsiveToggle.astro'
 import NavigationItems from './NavigationItems.astro'
+import LanguageToggle from './LanguageToggle.astro'
+
 import Logo from './Logo.astro'
 
 ---
@@ -11,12 +13,14 @@ import Logo from './Logo.astro'
     <div class="wrapper">
       <nav class="desktop-menu" aria-label="Main navigation desktop">
         <NavigationItems />
+        <LanguageToggle />
       </nav>
       <ResponsiveToggle />
 
     </div>
     <nav class="mobile-menu" aria-label="Main navigation mobile">
       <NavigationItems />
+      <LanguageToggle />
     </nav>
   </div>
 </div>
@@ -366,29 +370,6 @@ import Logo from './Logo.astro'
         @starting-style {
           translate: 0 1rem;
           opacity: 0;
-        }
-      }
-    }
-
-    .darkmode-toggle {
-      border: none;
-      padding: 0;
-
-      .icon {
-        inline-size: 30px;
-        block-size: 30px;
-      }
-
-      &:where(:hover, :focus-visible) {
-        box-shadow: none;
-      }
-
-      &:focus {
-        @include outline;
-
-        &:not(:focus-visible) {
-          outline: none;
-          box-shadow: none;
         }
       }
     }

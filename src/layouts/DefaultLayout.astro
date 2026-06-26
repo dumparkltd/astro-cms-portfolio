@@ -1,7 +1,8 @@
 ---
 import '../styles/tailwind.css'
 import '../assets/scss/index.scss'
-import themeConfig from '@theme-config'
+import { localeTags } from '@locales'
+import siteConfig from '@site-config'
 import { SEO } from 'astro-seo'
 import Header from '@components/Header.astro'
 import Footer from '@components/Footer.astro'
@@ -41,11 +42,11 @@ interface Props {
 }
 
 const {
-  title = themeConfig.seo.title,
-  description = themeConfig.seo.description ?? '',
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description ?? '',
   url = Astro.url.href,
-  image = themeConfig.seo.image ?? null,
-  author = themeConfig.seo.author ?? '',
+  image = siteConfig.seo.image ?? null,
+  author = siteConfig.seo.author ?? '',
   type = 'website',
   useTitleTemplate = true,
 } = Astro.props
@@ -54,9 +55,11 @@ const {
 // If image is an ImageMetadata object, use its src, otherwise treat as string path
 const imagePath = image ? (typeof image === 'string' ? image : image.src) : '/social-preview-image.png'
 const imageUrl = new URL(imagePath, Astro.site).href
+
+const langTag = localeTags[(Astro.currentLocale ?? 'en') as keyof typeof localeTags] ?? 'en-GB'
 ---
 
-<html lang="en" dir="ltr">
+<html lang={langTag} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -65,27 +68,10 @@ const imageUrl = new URL(imagePath, Astro.site).href
     <!-- favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- theme colors from config -->
-    <style
-      define:vars={{
-        brandPrimary: themeConfig.colors.primary,
-        brandSecondary: themeConfig.colors.secondary,
-        brandNeutral: themeConfig.colors.neutral,
-        brandOutline: themeConfig.colors.outline,
-      }}
-    >
-      :global(:root) {
-        --brand-primary: var(--brandPrimary);
-        --brand-secondary: var(--brandSecondary);
-        --brand-neutral: var(--brandNeutral);
-        --brand-outline: var(--brandOutline);
-      }
-    </style>
-
     <SEO
       title={title}
-      titleTemplate={useTitleTemplate ? `%s - ${themeConfig.seo.title}` : undefined}
-      titleDefault={themeConfig.seo.title}
+      titleTemplate={useTitleTemplate ? `%s - ${siteConfig.seo.title}` : undefined}
+      titleDefault={siteConfig.seo.title}
       description={description}
       canonical={url}
       openGraph={{

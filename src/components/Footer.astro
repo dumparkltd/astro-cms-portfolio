@@ -1,10 +1,10 @@
 ---
-import themeConfig from '@theme-config'
+import siteConfig from '@site-config'
 import { Heading, Link } from 'accessible-astro-components'
 
 const currentYear = new Date().getFullYear()
 
-const footerLinks = themeConfig.navigation.items.flatMap((item) => {
+const footerLinks = siteConfig.navigation.items.flatMap((item) => {
   if (item.type === 'dropdown') {
     return item.items.filter((subItem) => !subItem.external)
   }
@@ -16,14 +16,14 @@ const footerLinks = themeConfig.navigation.items.flatMap((item) => {
   return []
 })
 
-const socialLinks = themeConfig.socials ?? []
+const socialLinks = siteConfig.socials ?? []
 ---
 
 <footer>
   <section class="py-16">
     <div class="container grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
       <div class="space-content">
-        <Heading level="h2" size="h4">{themeConfig.name}</Heading>
+        <Heading level="h2" size="h4">{siteConfig.name}</Heading>
         <p>
           Replace this footer with your own links, business details, and supporting copy once you start customizing the
           project.

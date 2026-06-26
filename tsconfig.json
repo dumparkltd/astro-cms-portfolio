@@ -7,7 +7,10 @@
       "@layouts/*": ["src/layouts/*"],
       "@assets/*": ["src/assets/*"],
       "@utils/*": ["src/utils/*"],
-      "@theme-config": ["theme.config.ts"]
+      "@messages/*": ["src/messages/*"],
+      "@config/*": ["src/config/*"],
+      "@locales": ["src/config/locales.ts"],
+      "@site-config": ["src/config/site.ts"]
     }
   }
 }

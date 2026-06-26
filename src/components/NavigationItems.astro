@@ -1,7 +1,6 @@
 ---
-import themeConfig from '@theme-config'
-import { Link, DarkMode } from 'accessible-astro-components'
-
+import siteConfig from '@site-config'
+import { Link } from 'accessible-astro-components'
 import { Icon } from 'astro-icon/components'
 
 const currentPathname = Astro.url.pathname
@@ -17,7 +16,7 @@ const isCurrentPage = (href: string): boolean => {
 
 <ul class="menu">
   {
-    themeConfig.navigation.items.map((item) => (
+    siteConfig.navigation.items.map((item) => (
       <li class={`menu-item ${item.type === 'dropdown' ? 'has-dropdown' : ''}`}>
         {item.type === 'dropdown' ? (
           <button aria-haspopup="true" aria-expanded="false">
@@ -60,16 +59,6 @@ const isCurrentPage = (href: string): boolean => {
         )}
       </li>
     ))
-  }
-  {
-    themeConfig.navigation.darkmode && (
-      <li class="menu-item type-icon animate-rotate">
-        <DarkMode>
-          <Icon aria-hidden="true" name="lucide:moon" slot="light" />
-          <Icon aria-hidden="true" name="lucide:sun" slot="dark" />
-        </DarkMode>
-      </li>
-    )
   }
 
 </ul>

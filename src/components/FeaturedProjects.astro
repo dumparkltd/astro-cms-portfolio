@@ -32,7 +32,7 @@ const { class: className, limit = 3, title = 'Featured projects' } = Astro.props
 const projects = await getCollection('projects')
 
 // Limit projects and add featured images
-const featuredProjects = projects.slice(0, limit).map((project, index) => ({
+const featuredProjects = projects.slice(0, limit).map((project) => ({
   ...project,
 }))
 ---
@@ -44,7 +44,6 @@ const featuredProjects = projects.slice(0, limit).map((project, index) => ({
       {
         featuredProjects.map((project) => (
           <Card
-            imageComponent={project.featuredImage}
             url={'/projects/' + project.id}
             headingLevel="h2"
             title={project.data.title}
@@ -56,7 +55,7 @@ const featuredProjects = projects.slice(0, limit).map((project, index) => ({
       }
     </div>
     <div class="mt-12">
-      <Link href="/portfolio/" isButton animateOnHover animationType="nudge">
+      <Link href="/projects/" isButton animateOnHover animationType="nudge">
         View all projects
         <Icon aria-hidden="true" name="lucide:arrow-right" size="1.5rem" />
       </Link>
