@@ -1,10 +1,8 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { locales, localeKeys, defaultLocale, type Locale } from '@locales'
-import { useTranslations } from '@utils/i18n'
 
 const currentLocale = (Astro.currentLocale ?? defaultLocale) as Locale
-const t = useTranslations(currentLocale)
 const pathname = Astro.url.pathname
 
 const nonDefaultKeys = localeKeys.filter((k) => k !== defaultLocale)
@@ -15,28 +13,42 @@ const relativePath = basePath === '/' ? '' : basePath.replace(/^\//, '')
 
 {
   localeKeys.length > 1 && (
-    <nav class="language-toggle" aria-label={t('languageToggle.label')}>
-      <ul>
-        {localeKeys.map((loc) => {
-          const isCurrent = loc === currentLocale
-          const href = getRelativeLocaleUrl(loc, relativePath)
-          return (
-            <li>
-              <a
-                href={href}
-                lang={locales[loc].tag}
-                hreflang={locales[loc].tag}
-                class={isCurrent ? 'is-active' : undefined}
-                aria-current={isCurrent ? 'true' : undefined}
-                title={locales[loc].long}
-              >
-                <span aria-hidden="true">{locales[loc].short}</span>
-                <span class="sr-only">{locales[loc].long}</span>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
+    <ul class="language-list">
+      {localeKeys.map((loc) => {
+        const isCurrent = loc === currentLocale
+        const href = getRelativeLocaleUrl(loc, relativePath)
+        return (
+          <li>
+            <a
+              href={href}
+              lang={locales[loc].tag}
+              hreflang={locales[loc].tag}
+              class={isCurrent ? 'is-active' : undefined}
+              aria-current={isCurrent ? 'true' : undefined}
+              title={locales[loc].long}
+            >
+              <span aria-hidden="true">{locales[loc].short}</span>
+              <span class="sr-only">{locales[loc].long}</span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
+
+<style lang="scss">
+  ul.language-list {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-2xs);
+    list-style-type: none;
+    align-items: center;
+  }
+
+  ul.language-list a {
+    display: inline-block;
+    inline-size: auto;
+    padding: 0;
+  }
+</style>

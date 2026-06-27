@@ -1,16 +1,13 @@
 ---
 import { render } from 'astro:content'
 import ProjectsOverviewPage from '@components/pages/ProjectsOverviewPage.astro'
-import { defaultLocale, localeKeys, type Locale } from '@locales'
+import ProjectDetailPage from '@components/pages/ProjectDetailPage.astro'
+import { localeKeys } from '@locales'
 import { getLocalizedCollection, getLocalizedEntry } from '@utils/content'
+import { getRouteParam } from '@utils/routes'
 
 export async function getStaticPaths() {
-  function routeFor(locale: Locale, path: string) {
-    const prefix = locale === defaultLocale ? '' : `${locale}/`
-    return `${prefix}${path}`.replace(/^\/|\/$/g, '')
-  }
-
-  const paths = await Promise.all(
+  const pathGroups = await Promise.all(
     localeKeys.map(async (locale) => {
       const overview = await getLocalizedEntry('overviews', locale, 'projects')
       const projects = await getLocalizedCollection('projects', locale)
@@ -19,36 +16,52 @@ export async function getStaticPaths() {
         throw new Error(`Missing src/content/overviews/${locale}/projects.md`)
       }
 
-      return {
-        params: {
-          route: routeFor(locale, 'projects'),
-        },
+      const overviewPath = {
+        params: { route: getRouteParam(locale, 'projects') },
         props: {
-          kind: 'projectsOverview',
+          kind: 'projectsOverview' as const,
           locale,
           overview,
           projects,
         },
       }
+
+      const detailPaths = projects.map((project) => ({
+        params: { route: getRouteParam(locale, `projects/${project.slug}`) },
+        props: {
+          kind: 'projectDetail' as const,
+          locale,
+          overview,
+          project,
+        },
+      }))
+
+      return [overviewPath, ...detailPaths]
     }),
   )
 
-  return paths
+  return pathGroups.flat()
 }
 
-const { kind, locale, overview, projects } = Astro.props
+const props = Astro.props
+const { kind, locale } = props
 
-if (kind !== 'projectsOverview') {
-  throw new Error(`Unsupported route kind: ${kind}`)
-}
+const rendered =
+  kind === 'projectsOverview'
+    ? await render(props.overview)
+    : await render(props.project)
 
-const { Content: OverviewContent } = await render(overview)
+const { Content } = rendered
 ---
 
-<ProjectsOverviewPage
-  locale={locale}
-  overview={overview}
-  projects={projects}
->
-  <OverviewContent slot="overview" />
-</ProjectsOverviewPage>
+{
+  kind === 'projectsOverview' ? (
+    <ProjectsOverviewPage locale={locale} overview={props.overview} projects={props.projects}>
+      <Content slot="overview" />
+    </ProjectsOverviewPage>
+  ) : (
+    <ProjectDetailPage locale={locale} overview={props.overview} project={props.project}>
+      <Content slot="body" />
+    </ProjectDetailPage>
+  )
+}

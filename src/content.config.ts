@@ -12,6 +12,7 @@ const projects = defineCollection({
     title: z.string(),
     author: z.string(),
     description: z.string(),
+    navLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
   }),
 })
@@ -20,7 +21,7 @@ const overviews = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/overviews' }),
   schema: z.object({
     title: z.string(),
-    navLabel: z.string(),
+    navLabel: z.string().optional(),
     description: z.string().optional(),
   }),
 })

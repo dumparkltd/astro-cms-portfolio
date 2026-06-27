@@ -1,11 +1,18 @@
 ---
 import Navigation from '@components/Navigation.astro'
 import { SkipLink } from 'accessible-astro-components'
+import type { HeaderNavItem } from '@utils/navigation'
+
+interface Props {
+  navItems: HeaderNavItem[]
+}
+
+const { navItems } = Astro.props
 ---
 
 <header>
   <SkipLink />
-  <Navigation />
+  <Navigation navItems={navItems} />
 </header>
 
 <style lang="scss" is:global>

@@ -3,6 +3,10 @@
   "skipLink.text": "Zum Hauptinhalt springen",
   "nav.desktop.ariaLabel": "Hauptnavigation Desktop",
   "nav.mobile.ariaLabel": "Hauptnavigation Mobil",
+  "nav.menuToggle.open": "Menü öffnen",
+  "nav.menuToggle.close": "Menü schließen",
+  "nav.home": "Startseite",
   "projects.tags.heading": "Tags",
-  "projects.count": "Projekt {start}–{end} von {total}"
+  "projects.count": "Projekt {start}–{end} von {total}",
+  "projects.author": "Autor"
 }

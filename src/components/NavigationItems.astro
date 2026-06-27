@@ -1,64 +1,53 @@
 ---
-import siteConfig from '@site-config'
 import { Link } from 'accessible-astro-components'
-import { Icon } from 'astro-icon/components'
+import type { HeaderNavItem } from '@utils/navigation'
+import { stripLocale } from '@utils/routes'
+
+interface Props {
+  navItems: HeaderNavItem[]
+}
+
+const { navItems } = Astro.props
 
 const currentPathname = Astro.url.pathname
+const currentPath = stripLocale(currentPathname)
 
 const isCurrentPage = (href: string): boolean => {
-  if (href === '/') {
-    return currentPathname === '/'
-  }
+  const itemPath = stripLocale(href)
+  if (itemPath === '/') return currentPath === '/'
 
-  return currentPathname.startsWith(href)
+  return currentPath === itemPath || currentPath.startsWith(itemPath + '/')
 }
 ---
 
 <ul class="menu">
   {
-    siteConfig.navigation.items.map((item) => (
-      <li class={`menu-item ${item.type === 'dropdown' ? 'has-dropdown' : ''}`}>
-        {item.type === 'dropdown' ? (
-          <button aria-haspopup="true" aria-expanded="false">
-            {item.label}
-            <Icon aria-hidden="true" name="lucide:chevron-down" size="24" />
-          </button>
-        ) : !item.type || item.type === 'link' ? (
-          <Link
-            href={item.href}
-            isExternal={item.external ?? false}
-            hideIcon={!!item.icon}
-            class={isCurrentPage(item.href) ? 'is-active' : undefined}
-            aria-current={isCurrentPage(item.href) ? 'page' : undefined}
-          >
-            {item.icon ? (
-              <>
-                <Icon aria-hidden="true" name={item.icon} size="24" />
-                <span class="sr-only">{item.label}</span>
-              </>
-            ) : (
-              item.label
-            )}
-          </Link>
-        ) : null}
-        {item.type === 'dropdown' && (
-          <ul class="dropdown-menu">
-            {item.items.map((subItem) => (
-              <li class="submenu-item">
-                <Link
-                  href={subItem.href}
-                  isExternal={subItem.external ?? false}
-                  class={isCurrentPage(subItem.href) ? 'is-active' : undefined}
-                  aria-current={isCurrentPage(subItem.href) ? 'page' : undefined}
-                >
-                  {subItem.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+    navItems.map((item) => (
+      <li class="menu-item">
+        <Link
+          href={item.href}
+          class={isCurrentPage(item.href) ? 'is-active' : undefined}
+          aria-current={isCurrentPage(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </Link>
       </li>
     ))
   }
-
 </ul>
+
+<style lang="scss">
+  @use '../assets/scss/base/breakpoint' as *;
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs); 
+    list-style-type: none;
+
+    @include breakpoint('nav') {
+      flex-direction: row;
+      gap: var(--space-m);
+    }
+  }
+</style>

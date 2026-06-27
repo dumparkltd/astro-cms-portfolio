@@ -1,6 +1,5 @@
 ---
 title: Projekte
-navLabel: Projekte
 description: Ausgewählte Projektarbeiten.
 ---
 

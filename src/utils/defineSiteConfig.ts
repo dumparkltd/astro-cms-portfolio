@@ -1,26 +1,26 @@
 import type { ImageMetadata } from 'astro'
 
-export type NavigationItem =
-  | {
-      type?: 'link'
-      label: string
-      href: string
-      external?: boolean
-      highlight?: boolean
-      icon?: string
-      excludeFromLauncher?: boolean
-    }
-  | {
-      type: 'dropdown'
-      label: string
-      icon?: string
-      items: {
-        label: string
-        href: string
-        external?: boolean
-      }[]
-      excludeFromLauncher?: boolean
-    }
+// export type NavigationItem =
+//   | {
+//       type?: 'link'
+//       label: string
+//       href: string
+//       external?: boolean
+//       highlight?: boolean
+//       icon?: string
+//       excludeFromLauncher?: boolean
+//     }
+//   | {
+//       type: 'dropdown'
+//       label: string
+//       icon?: string
+//       items: {
+//         label: string
+//         href: string
+//         external?: boolean
+//       }[]
+//       excludeFromLauncher?: boolean
+//     }
 
 export type SocialItem = {
   label: string
@@ -47,10 +47,6 @@ export type SiteConfig = {
     author?: string
     image?: ImageMetadata | string | null
   }
-  navigation: {
-    darkmode?: boolean
-    items: NavigationItem[]
-  }
   content?: ContentTypes
   socials?: SocialItem[]
 }
@@ -68,9 +64,6 @@ const defaultConfig: Omit<SiteConfig, 'name' | 'id'> = {
     posts: true,
     projects: true,
   },
-  navigation: {
-    items: [],
-  },
   socials: [],
 }
 
@@ -82,10 +75,6 @@ export function defineSiteConfig(config: SiteConfig): SiteConfig {
       ...config.seo,
     },
     socials: config.socials ?? defaultConfig.socials,
-    navigation: {
-      ...defaultConfig.navigation,
-      ...config.navigation,
-    },
     content: {
       ...defaultConfig.content,
       ...config.content,

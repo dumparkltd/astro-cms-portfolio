@@ -6,6 +6,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n'
 import type { CollectionEntry } from 'astro:content'
 import type { Locale } from '@locales'
 import { slugify } from '@utils/slugify'
+import { getNavLabel } from '@utils/navigation'
 import { useTranslations } from '@utils/i18n'
 
 type LocalizedProject = CollectionEntry<'projects'> & {
@@ -37,10 +38,13 @@ const projectCountEnd = projects.length
 <DefaultLayout
   title={overview.data.title}
   description={overview.data.description ?? overview.data.title}
+  locale={locale}
 >
   <PageHeader
     title={overview.data.title}
     bgType="bordered"
+    locale={locale}
+    customBreadcrumbLabels={{ projects: getNavLabel(overview) }}
   />
 
   <section class="my-12">
@@ -87,7 +91,7 @@ const projectCountEnd = projects.length
                 url={`${projectsBaseUrl}${project.slug}/`}
                 title={project.data.title}
                 headingLevel="h2"
-                footer={`Author: ${project.data.author}`}
+                footer={`${t('projects.author')}: ${project.data.author}`}
                 fullHeight={true}
               >
                 <span slot="meta">

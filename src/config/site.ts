@@ -16,8 +16,5 @@ export default defineSiteConfig({
     posts: true,
     projects: true,
   },
-  navigation: {
-    items: [],
-  },
   socials: [],
 })

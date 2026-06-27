@@ -1,5 +1,5 @@
 ---
-title: Projects
+title: Selected Projects
 navLabel: Projects
 description: A showcase of our projects
 ---

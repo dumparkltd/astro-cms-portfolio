@@ -1,7 +1,8 @@
 ---
 import '../styles/tailwind.css'
 import '../assets/scss/index.scss'
-import { localeTags } from '@locales'
+import { localeTags, defaultLocale, type Locale } from '@locales'
+import { getHeaderNavItems } from '@utils/navigation'
 import siteConfig from '@site-config'
 import { SEO } from 'astro-seo'
 import Header from '@components/Header.astro'
@@ -39,6 +40,10 @@ interface Props {
    * Set to false to use the title as-is without appending site name
    */
   useTitleTemplate?: boolean
+    /**
+   * The active locale (passed by generated routes)
+   */
+  locale?: Locale
 }
 
 const {
@@ -49,6 +54,7 @@ const {
   author = siteConfig.seo.author ?? '',
   type = 'website',
   useTitleTemplate = true,
+  locale = defaultLocale,
 } = Astro.props
 
 // For social sharing, we need the full absolute URL
@@ -57,6 +63,9 @@ const imagePath = image ? (typeof image === 'string' ? image : image.src) : '/so
 const imageUrl = new URL(imagePath, Astro.site).href
 
 const langTag = localeTags[(Astro.currentLocale ?? 'en') as keyof typeof localeTags] ?? 'en-GB'
+
+const navItems = await getHeaderNavItems(locale)
+
 ---
 
 <html lang={langTag} dir="ltr">
@@ -105,7 +114,7 @@ const langTag = localeTags[(Astro.currentLocale ?? 'en') as keyof typeof localeT
     <ClientRouter />
   </head>
   <body>
-    <Header />
+    <Header navItems={navItems} />
     <main id="main-content" transition:animate="fade">
       <slot />
     </main>

@@ -2,6 +2,8 @@
 import { Avatar, Breadcrumbs, BreadcrumbsItem, Heading } from 'accessible-astro-components'
 import { Image } from 'astro:assets'
 import sanitizeHtml from 'sanitize-html'
+import { useTranslations } from '@utils/i18n'
+import { localeKeys, defaultLocale, type Locale } from '@locales'
 
 /**
  * PageHeader Component
@@ -54,6 +56,11 @@ interface Props {
    * Whether to join the last breadcrumb
    */
   joinLastBreadcrumb?: boolean
+
+  /**
+   * The active locale (for localized breadcrumb labels)
+   */
+  locale?: Locale
 }
 
 const {
@@ -66,7 +73,10 @@ const {
   author,
   customBreadcrumbLabels,
   joinLastBreadcrumb = false,
+  locale = defaultLocale,
 } = Astro.props
+
+const t = useTranslations(locale)
 
 // Helper function to format segment names
 const formatSegment = (segment: string): string => {
@@ -96,8 +106,12 @@ const sanitizedSubtitle: string = subtitle
     {
       showBreadcrumbs &&
         (() => {
-          const path = Astro.url.pathname
-          const segments = path.split('/').filter(Boolean)
+          const allSegments = Astro.url.pathname.split('/').filter(Boolean)
+
+          const maybeLocale = allSegments[0]
+          const hasLocalePrefix = localeKeys.includes(maybeLocale as Locale) && maybeLocale !== defaultLocale
+          const localePrefix = hasLocalePrefix ? `/${maybeLocale}` : ''
+          const segments = hasLocalePrefix ? allSegments.slice(1) : allSegments
 
           if (segments.length === 0) {
             return null
@@ -105,13 +119,13 @@ const sanitizedSubtitle: string = subtitle
 
           return (
             <Breadcrumbs>
-              <BreadcrumbsItem href="/" label="Home" />
+              <BreadcrumbsItem href={`${localePrefix}/`} label={t('nav.home')} />
               {segments.map((segment, index) => {
                 if (joinLastBreadcrumb && index === segments.length - 1) {
                   return null
                 }
 
-                const url = `/${segments.slice(0, index + 1).join('/')}`
+                const url = `${localePrefix}/${segments.slice(0, index + 1).join('/')}`
                 const isLast = index === segments.length - 1 || (joinLastBreadcrumb && index === segments.length - 2)
 
                 const formattedName = (() => {
@@ -120,7 +134,6 @@ const sanitizedSubtitle: string = subtitle
                     const lastSegment = segments[segments.length - 1]
                     return `${formatSegment(prevSegment)}: ${formatSegment(lastSegment)}`
                   }
-
                   return formatSegment(segment)
                 })()
 

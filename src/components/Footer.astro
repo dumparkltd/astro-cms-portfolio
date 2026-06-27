@@ -4,17 +4,7 @@ import { Heading, Link } from 'accessible-astro-components'
 
 const currentYear = new Date().getFullYear()
 
-const footerLinks = siteConfig.navigation.items.flatMap((item) => {
-  if (item.type === 'dropdown') {
-    return item.items.filter((subItem) => !subItem.external)
-  }
-
-  if (!item.type || item.type === 'link') {
-    return item.external ? [] : [item]
-  }
-
-  return []
-})
+const footerLinks: { href: string; label: string }[] = []
 
 const socialLinks = siteConfig.socials ?? []
 ---
