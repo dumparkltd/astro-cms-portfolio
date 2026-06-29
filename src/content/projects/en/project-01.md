@@ -13,3 +13,5 @@ tags:
 markdown text with **bold**
 
 ## Heading 2
+
+![alt image text](/uploads/IMG-2167.JPG)
