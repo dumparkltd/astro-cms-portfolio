@@ -1,6 +1,7 @@
 ---
-title: Projekte
-description: Ausgewählte Projektarbeiten.
+title: Ausgewählte Projektarbeiten
+navLabel: Projekte
+description: Ein Showcase unserer Projekte
 ---
 
-Bearbeitbarer deutscher Einführungstext hier.
+Könnte man auch für Case Stdies benutzen

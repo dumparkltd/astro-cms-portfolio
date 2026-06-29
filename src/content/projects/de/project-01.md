@@ -1,21 +1,15 @@
 ---
-title: DE Voice-First Smart Home Assistant
+title: Ein Test-Projekt
 author: John Doe
-description: DE A comprehensive smart home solution designed specifically for users with visual impairments, featuring voice-first interactions and haptic feedback
-tags: ['Barrierefreiheit', 'Smart-Home', 'Irgendwas']
+description: Beschreibung für das Test-Projekt
+tags:
+  - Barrierefreiheit
+  - I18n
+  - Test
 ---
 
-## DE Project Overview
+# Heading 1
 
-Our team developed an inclusive smart home solution that makes home automation accessible to everyone, with a special focus on users with visual impairments. The system uses advanced speech recognition and natural language processing to provide intuitive voice control, while incorporating haptic feedback for tactile confirmation of actions.
+Markdown Text mit **Fettschrift**
 
-## Technical Challenges
-
-One of the biggest challenges was creating a reliable voice recognition system that could work effectively in noisy environments and understand diverse speech patterns, including users with speech impediments. We solved this by implementing a custom machine learning model trained on a diverse dataset of voices and ambient conditions.
-
-## Testimonial
-
-> This system has given me back my independence at home. The voice controls are so natural, and the haptic feedback
-> helps me confirm every action without needing to see anything.
-
-The project continues to evolve with regular updates based on user feedback, with a focus on expanding support for multiple languages and additional accessibility features.
+## Heading 2
