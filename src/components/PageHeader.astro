@@ -1,5 +1,5 @@
 ---
-import { Avatar, Breadcrumbs, BreadcrumbsItem, Heading } from 'accessible-astro-components'
+import { Avatar, Badge, Breadcrumbs, BreadcrumbsItem, Heading } from 'accessible-astro-components'
 import { Image } from 'astro:assets'
 import sanitizeHtml from 'sanitize-html'
 import { useTranslations } from '@utils/i18n'
@@ -38,8 +38,8 @@ interface Props {
    */
   author?: {
     name: string
-    image: string
-    bio: string
+    image?: string
+    bio?: string
   }
   bgType?: 'primary' | 'secondary' | 'neutral' | 'gradient' | 'bordered'
   /**
@@ -61,6 +61,11 @@ interface Props {
    * The active locale (for localized breadcrumb labels)
    */
   locale?: Locale
+
+  /**
+   * Any tags eg for posts or projects to be shown as badges
+   */
+  tags?: string[]
 }
 
 const {
@@ -74,6 +79,7 @@ const {
   customBreadcrumbLabels,
   joinLastBreadcrumb = false,
   locale = defaultLocale,
+  tags = [],
 } = Astro.props
 
 const t = useTranslations(locale)
@@ -156,6 +162,15 @@ const sanitizedSubtitle: string = subtitle
               height={250}
               class="h-[250px] w-full rounded-lg object-cover"
             />
+          </div>
+        )
+      }
+      {
+        tags && tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <Badge>{tag}</Badge>
+            ))}
           </div>
         )
       }

@@ -5,6 +5,7 @@ import ProjectDetailPage from '@components/pages/ProjectDetailPage.astro'
 import { localeKeys } from '@locales'
 import { getLocalizedCollection, getLocalizedEntry } from '@utils/content'
 import { getRouteParam } from '@utils/routes'
+import { getProjectTags, filterProjectsByTag } from '@utils/projects'
 
 export async function getStaticPaths() {
   const pathGroups = await Promise.all(
@@ -36,7 +37,18 @@ export async function getStaticPaths() {
         },
       }))
 
-      return [overviewPath, ...detailPaths]
+      const tagPaths = getProjectTags(projects).map((tag) => ({
+        params: { route: getRouteParam(locale, `projects/tag/${tag.slug}`) },
+        props: {
+          kind: 'projectsTag' as const,
+          locale,
+          overview,
+          projects: filterProjectsByTag(projects, tag.slug),
+          currentTag: tag,
+        },
+      }))
+
+      return [overviewPath, ...detailPaths, ...tagPaths]
     }),
   )
 
@@ -47,21 +59,26 @@ const props = Astro.props
 const { kind, locale } = props
 
 const rendered =
-  kind === 'projectsOverview'
-    ? await render(props.overview)
-    : await render(props.project)
+  kind === 'projectDetail'
+    ? await render(props.project)
+    : await render(props.overview)
 
 const { Content } = rendered
 ---
 
 {
-  kind === 'projectsOverview' ? (
-    <ProjectsOverviewPage locale={locale} overview={props.overview} projects={props.projects}>
-      <Content slot="overview" />
-    </ProjectsOverviewPage>
-  ) : (
+  kind === 'projectDetail' ? (
     <ProjectDetailPage locale={locale} overview={props.overview} project={props.project}>
       <Content slot="body" />
     </ProjectDetailPage>
+  ) : (
+    <ProjectsOverviewPage
+      locale={locale}
+      overview={props.overview}
+      projects={props.projects}
+      currentTag={kind === 'projectsTag' ? props.currentTag : undefined}
+    >
+      <Content slot="overview" />
+    </ProjectsOverviewPage>
   )
 }

@@ -1,0 +1,36 @@
+---
+import { Badge, Card } from 'accessible-astro-components'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import type { CollectionEntry } from 'astro:content'
+import type { Locale } from '@locales'
+import { useTranslations } from '@utils/i18n'
+
+type LocalizedProject = CollectionEntry<'projects'> & {
+  slug: string
+}
+
+interface Props {
+  locale: Locale
+  project: LocalizedProject
+}
+
+const { locale, project } = Astro.props
+
+const t = useTranslations(locale)
+const projectsBaseUrl = getRelativeLocaleUrl(locale, 'projects')
+---
+
+<Card
+  url={`${projectsBaseUrl}${project.slug}/`}
+  title={project.data.title}
+  headingLevel="h2"
+  footer={`${t('projects.author')}: ${project.data.author}`}
+  fullHeight={true}
+>
+  <span slot="meta">
+    {project.data.tags.map((tag) => (
+      <Badge>{tag}</Badge>
+    ))}
+  </span>
+  {project.data.description}
+</Card>

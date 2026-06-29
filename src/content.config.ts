@@ -7,7 +7,7 @@ import { glob } from 'astro/loaders'
 
 // 3. Define your collection(s)
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     author: z.string(),

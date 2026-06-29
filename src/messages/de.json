@@ -7,6 +7,7 @@
   "nav.menuToggle.close": "Menü schließen",
   "nav.home": "Startseite",
   "projects.tags.heading": "Tags",
+  "projects.tags.all": "Alle Projekte",
   "projects.count": "Projekt {start}–{end} von {total}",
   "projects.author": "Autor"
 }

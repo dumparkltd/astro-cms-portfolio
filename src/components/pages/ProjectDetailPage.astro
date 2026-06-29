@@ -3,7 +3,6 @@ import DefaultLayout from '@layouts/DefaultLayout.astro'
 import PageHeader from '@components/PageHeader.astro'
 import type { CollectionEntry } from 'astro:content'
 import type { Locale } from '@locales'
-import { useTranslations } from '@utils/i18n'
 import { getNavLabel } from '@utils/navigation'
 
 type LocalizedProject = CollectionEntry<'projects'> & {
@@ -18,7 +17,6 @@ interface Props {
 
 const { locale, overview, project } = Astro.props
 
-const t = useTranslations(locale)
 ---
 
 <DefaultLayout
@@ -31,6 +29,7 @@ const t = useTranslations(locale)
     subtitle={project.data.description}
     bgType="bordered"
     locale={locale}
+    tags={project.data.tags}
     customBreadcrumbLabels={{
       projects: getNavLabel(overview),
       [project.slug]: project.data.title,
@@ -39,9 +38,6 @@ const t = useTranslations(locale)
 
   <section class="my-12">
     <div class="narrow space-content container">
-      <p class="text-sm">
-        <em>{t('projects.author')}: {project.data.author}</em>
-      </p>
       <div class="prose mt-6">
         <slot name="body" />
       </div>
