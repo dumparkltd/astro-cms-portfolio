@@ -2,6 +2,8 @@
 import { Link } from 'accessible-astro-components'
 import { Image } from 'astro:assets'
 import siteConfig from '@site-config'
+import { getLocalizedUrl } from '@utils/routes'
+import { defaultLocale, type Locale } from '@locales'
 
 /**
  * Logo Component
@@ -17,9 +19,12 @@ interface Props {
 }
 
 const { loading = 'eager' }: Props = Astro.props
+
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale
+const homeHref = getLocalizedUrl(locale)
 ---
 
-<Link href="/" class="flex items-center gap-2">
+<Link href={homeHref} class="flex items-center gap-2">
   {
     siteConfig.logo && (
       <Image
