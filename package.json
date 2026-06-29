@@ -56,7 +56,9 @@
     "@astrojs/sitemap": "^3.7.2",
     "@tailwindcss/vite": "^4.2.4",
     "accessible-astro-components": "^5.2.0",
-    "astro-seo": "^1.1.0"
+    "astro-seo": "^1.1.0",
+    "remark-directive": "^4.0.0",
+    "unist-util-visit": "^5.1.0"
   },
   "overrides": {
     "vite": "^7"
