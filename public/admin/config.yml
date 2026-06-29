@@ -1,0 +1,49 @@
+backend:
+  name: github
+  repo: owner/repo        # arbitrary for local-only validation; real slug only needed for remote editing
+  branch: main
+
+media_folder: public/uploads   # CONFIRM path — flat media folder; only affects inline images + asset library (no image field yet)
+public_folder: /uploads
+
+i18n:
+  structure: multiple_folders
+  locales: [en, de]
+  default_locale: en
+
+collections:
+  # Entry collection → src/content/projects/<locale>/<slug>.md
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    i18n: true
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: author, label: Author, widget: string, i18n: duplicate }
+      - { name: description, label: Description, widget: text, i18n: true }
+      - { name: tags, label: Tags, widget: list, required: false, i18n: true }
+      - { name: body, label: Body, widget: markdown, i18n: true }
+
+  # File collection (fixed singletons) → src/content/overviews/<locale>/<name>.md
+  - name: overviews
+    label: Overviews
+    i18n: true
+    files:
+      - name: projects
+        label: Projects overview
+        file: src/content/overviews/{{locale}}/projects.md
+        i18n: true
+        fields:
+          - { name: title, label: Title, widget: string, i18n: true }
+          - { name: navLabel, label: Menu label, widget: string, required: false, i18n: true }
+          - { name: description, label: Description, widget: text, required: false, i18n: true }
+          - { name: body, label: Body, widget: markdown, i18n: true }
+      # - name: news
+      #   label: News overview
+      #   file: src/content/overviews/{{locale}}/news.md
+      #   i18n: true
+      #   fields: [ same shape as projects above ]

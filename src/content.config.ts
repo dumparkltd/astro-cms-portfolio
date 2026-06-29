@@ -12,7 +12,6 @@ const projects = defineCollection({
     title: z.string(),
     author: z.string(),
     description: z.string(),
-    navLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
   }),
 })
