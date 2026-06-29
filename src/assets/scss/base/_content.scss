@@ -1,0 +1,13 @@
+.content-columns {
+  display: grid;
+  gap: 1rem;
+}
+
+.content-columns > p {
+  display: contents;
+}
+
+.content-columns img {
+  width: 100%;
+  height: auto;
+}

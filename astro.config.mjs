@@ -6,6 +6,9 @@ import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 
+import remarkDirective from 'remark-directive'
+import { remarkLayoutDirectives } from './src/utils/remark-directives.mjs'
+
 import { localeKeys, defaultLocale, localeTags } from './src/config/locales.ts'
 
 const viteConfig = {
@@ -37,6 +40,9 @@ const config = defineConfig({
   compressHTML: true,
   site: 'https://example.com',
   integrations: [compress(), icon(), mdx(), sitemap()],
+  markdown: {
+    remarkPlugins: [remarkDirective, remarkLayoutDirectives],
+  },
   vite: viteConfig,
   i18n: {
     locales: localeKeys,
